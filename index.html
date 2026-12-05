@@ -1,534 +1,1192 @@
 <!DOCTYPE html>
-
 <html class="scroll-smooth" lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>MB Med Oftalmologia | Dr. Fabricio Mochiduky - Santa Isabel - SP</title>
-<meta content="Consultas oftalmológicas, exames de vista completos, avaliação de catarata e glaucoma com o Dr. Fabricio Mochiduky em Santa Isabel - SP. MB Med Oftalmologia." name="description"/>
-<meta content="oftalmologista em Santa Isabel, Dr Fabricio Mochiduky, exame de vista Santa Isabel, clínica de olhos Santa Isabel, MB Med Oftalmologia, consulta oftalmológica" name="keywords"/>
-<meta content="noindex, nofollow" name="robots"/>
-<link href="favicon.png" rel="icon" type="image/png"/>
-<!-- Google Fonts: Lora (Autoridade Médica) + Plus Jakarta Sans (Leitura Clean) -->
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Lora"', 'serif'],
-                    },
-                    colors: {
-                        clinical: {
-                            bg: '#F8FAFC',
-                            navy: '#0F2942',
-                            slate: '#475569',
-                            accent: '#0284C7',
-                            accentHover: '#0369A1',
-                            light: '#E0F2FE',
-                            border: '#E2E8F0',
-                            soft: '#eaf3f6'
-                        }
-                    },
-                    transitionTimingFunction: {
-                        'optical': 'cubic-bezier(0.16, 1, 0.3, 1)',
-                    }
-                }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MB Med Oftalmologia | Dr. Fabricio Mochiduky - Santa Isabel - SP</title>
+  <meta name="description" content="Consultas oftalmológicas, exames de vista completos, avaliação de catarata e glaucoma com o Dr. Fabricio Mochiduky em Santa Isabel - SP. MB Med Oftalmologia." />
+  <meta name="keywords" content="oftalmologista em Santa Isabel, Dr Fabricio Mochiduky, exame de vista Santa Isabel, clínica de olhos Santa Isabel, MB Med Oftalmologia, consulta oftalmológica" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Google Fonts: Lora + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Lora"', 'serif'],
+          },
+          colors: {
+            clinical: {
+              bg: '#F8FAFC',
+              navy: '#0F2942',
+              slate: '#475569',
+              accent: '#0284C7',
+              accentHover: '#0369A1',
+              light: '#E0F2FE',
+              border: '#E2E8F0',
+              soft: '#eaf3f6'
             }
+          },
+          transitionTimingFunction: {
+            'optical': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }
         }
-    </script>
-<style>
-        /* Efeito Foco Ocular na Abertura (Blur-to-Sharp) */
-        @keyframes opticalFocus {
-            0% {
-                opacity: 0;
-                filter: blur(6px);
-                transform: translateY(14px);
-            }
-            100% {
-                opacity: 1;
-                filter: blur(0px);
-                transform: translateY(0);
-            }
-        }
-
-        .animate-focus {
-            animation: opticalFocus 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .animate-focus-delay {
-            opacity: 0;
-            animation: opticalFocus 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
-        }
-
-        /* Scroll Reveal Suave */
-        .reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Acordeão Suave para FAQ */
-        .faq-content {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .faq-item[data-open="true"] .faq-content {
-            grid-template-rows: 1fr;
-        }
-        .faq-inner {
-            overflow: hidden;
-        }
-        .faq-icon {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .faq-item[data-open="true"] .faq-icon {
-            transform: rotate(45deg);
-        }
-    
-        /* Ícones minimalistas das especialidades */
-        .specialty-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; }
-        .specialty-icon svg { display: block; transition: transform .3s ease, color .3s ease; }
-        .group:hover .specialty-icon svg { transform: translateY(-3px); }
-
-    
-/* Ajustes pontuais V3.1 */
-.hero-premium:after{background:linear-gradient(90deg,rgba(7,24,38,.82),rgba(7,24,38,.32) 43%,transparent 76%),linear-gradient(0deg,rgba(7,24,38,.18),transparent 25%)}
-@media(max-width:767px){
-.hero-premium:after{background:linear-gradient(0deg,rgba(8,26,40,.94) 0%,rgba(8,26,40,.78) 22%,rgba(8,26,40,.34) 45%,transparent 70%)}
-.specialty-grid{grid-template-columns:minmax(0,1fr);gap:22px}
-.specialty-card summary{min-height:350px;background-image:linear-gradient(0deg,rgba(12,39,58,.94),rgba(12,39,58,.55) 23%,transparent 52%),var(--photo)}
-.specialty-copy{padding:24px}.specialty-copy h3{font-size:27px}.specialty-card>p{padding:0 24px 24px}
-#corpo-clinico h2{margin-bottom:16px}#corpo-clinico h2+p{margin-bottom:28px;line-height:1.7}#corpo-clinico .training{margin-top:38px}.training h3{margin-bottom:16px;line-height:1.4}.training>p{line-height:1.8}.training dl{grid-template-columns:1fr;gap:0;margin-top:24px}.training dt{padding-top:18px}.training dd{padding:8px 0 20px;line-height:1.7}
-}
-</style>
-<!-- Schema.org LocalBusiness (SEO Local para Google) -->
-<script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "MedicalClinic",
-      "name": "MB Med Oftalmologia",
-      "medicalSpecialty": "https://schema.org/Ophthalmologic",
-      "telephone": "+55-11-98701-1113",
-      "founder": {
-        "@type": "Person",
-        "name": "Dr. Fabricio Mochiduky",
-        "jobTitle": "Médico Oftalmologista"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "R. Conselheiro Rodrigues Alves, 55",
-        "addressLocality": "Santa Isabel",
-        "addressRegion": "SP",
-        "addressCountry": "BR"
       }
     }
-    </script>
-<style>
-        :root{--ink:#09243b;--cyan:#69d5ef}
-        body{background:#f5f8fa}
-        section[id]{scroll-margin-top:90px}
-        header{background:#fff!important}
-        header>div{max-width:1440px!important}
-        .hero-premium{position:relative;isolation:isolate;overflow:hidden;background:#061827;color:white;min-height:720px;min-height:max(690px,88svh);display:flex;align-items:center;padding:150px max(6vw,24px) 90px}
-        .hero-photo{position:absolute;inset:0;z-index:-2;background:url('olho-azul.webp') center right/cover no-repeat}
-        .hero-premium:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(3,19,33,.97),rgba(3,19,33,.78) 32%,rgba(3,19,33,.15) 65%,transparent 90%)}
-        .hero-content{max-width:720px}
-        .hero-kicker{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:700;letter-spacing:.21em;color:#a4dceb;margin-bottom:28px}
-        .hero-kicker span,.hero-note span{width:32px;height:1px;background:var(--cyan)}
-        .hero-content h1{font-family:Lora,Georgia,serif;font-size:clamp(52px,6.2vw,100px);font-weight:500;line-height:1.02;letter-spacing:-.055em;margin:0 0 28px}
-        .hero-content h1 em{color:#83d9ef;font-weight:400}
-        .hero-content p{max-width:470px;color:#d2e0e9;font-size:18px;line-height:1.75;margin-bottom:34px}
-        .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-        .hero-actions a{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:17px 23px;border-radius:5px;font-size:14px;font-weight:700;transition:transform .2s,background .2s}
-        .hero-actions a:hover{transform:translateY(-3px)}
-        .hero-primary{background:#a0e5f4;color:#082437}
-        .hero-secondary{border:1px solid #ffffff55;color:white}
-        .hero-secondary:hover{background:#ffffff18}
-        .hero-note{display:flex;align-items:center;gap:12px;margin-top:45px;font-size:10px;letter-spacing:.19em;color:#b6d1df}
-        .hero-index{position:absolute;bottom:35px;right:6vw;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.18em;color:#d1e9f2}
-        .hero-index span{width:45px;height:1px;background:#b5dce5}
-        .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);padding:30px 6vw;background:#eaf3f6;border-bottom:1px solid #dce7ec}
-        .trust-strip>div{padding:8px 25px;border-left:1px solid #b8ced8}
-        .trust-strip small{display:block;color:#41748b;font-size:10px;letter-spacing:.15em;margin-bottom:8px}
-        .trust-strip strong{font-size:16px;color:var(--ink)}
-        #servicos .group{border-radius:6px!important;background:#f5f8fa;box-shadow:none;min-height:250px}
-        #servicos .group:hover{background:#eaf4f8}
-        #servicos h2,#estrutura h2,#corpo-clinico h2{letter-spacing:-.035em}
-        .reveal{opacity:1;transform:none}
-        .reveal.active{animation:opticalFocus .7s both}
-        @media(max-width:767px){
-            .hero-premium{min-height:780px;padding:340px 24px 65px;align-items:flex-end}
-            .hero-photo{background-size:auto 430px;background-position:80% 75px;background-color:#061827}
-            .hero-premium:after{background:linear-gradient(0deg,#061827 38%,rgba(6,24,39,.85) 49%,transparent 76%)}
-            .hero-content h1{font-size:clamp(44px,10vw,65px)}
-            .hero-content p{font-size:16px}
-            .hero-kicker{font-size:9px;letter-spacing:.12em}
-            .hero-actions{flex-direction:column;align-items:stretch}
-            .hero-note{margin-top:25px}
-            .hero-index{display:none}
-            .trust-strip{grid-template-columns:1fr;gap:15px;padding:24px}
-            .trust-strip>div{padding:4px 15px}
-            header>div{height:72px!important}
-            header a span{font-size:12px}
-        }
-    </style>
-<style>
-        .brand { display:flex; align-items:center; flex-shrink:0; }
-        .brand img { width:210px; height:64px; object-fit:contain; }
-        .footer-brand { width:210px; height:auto; margin-bottom:15px; }
-        .menu-toggle { color:#0f2942; padding:8px; border-radius:8px; }
-        .mobile-nav { background:white; padding:12px 24px 22px; border-top:1px solid #e2e8f0; box-shadow:0 15px 30px #09243b12; }
-        .mobile-nav a { display:block; padding:12px 0; font-size:14px; border-bottom:1px solid #eaf3f6; }
-        .mobile-nav[hidden] { display:none; }
-        #servicos .group { display:flex; flex-direction:column; padding:32px; border:1px solid #e1e9ee; border-radius:12px!important; background:linear-gradient(145deg,#fff,#f5f9fb); min-height:290px; }
-        #servicos .group:hover { border-color:#a9cbd8; box-shadow:0 16px 38px #09243b0a; }
-        #servicos .group > div:first-child { width:56px; height:56px; border:0; background:#eaf3f6; border-radius:10px; }
-        #servicos .group > div:first-child svg { width:36px; height:36px; flex-shrink:0; }
-        #servicos .group > a { margin-top:auto; }
-        #corpo-clinico h2 { font-size:clamp(32px,4vw,50px); line-height:1.15; }
-        .doctor-placeholder { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:#52768a; background:radial-gradient(ellipse at top,#fff,#dceaf0); }
-        .doctor-placeholder span { font-family:Lora,serif; font-size:20px; color:#0f2942; }
-        .doctor-placeholder small { font-size:12px; }
-        #estrutura img { filter:saturate(.82); }
-        #estrutura .relative.group { border-radius:12px; }
-        #localizacao a[href*="wa.me"], #corpo-clinico a[href*="wa.me"] { background:#0f2942; border-radius:8px; }
-        #localizacao a[href*="wa.me"]:hover, #corpo-clinico a[href*="wa.me"]:hover { background:#0369a1; }
-        .faq-item { border-radius:9px; }
-        a:focus-visible,button:focus-visible { outline:3px solid #0284c7; outline-offset:4px; }
-        @media(max-width:767px) {
-            .brand img { width:135px; height:49px; }
-            header a[href*="wa.me"] { padding:10px 12px; font-size:11px; white-space:nowrap; }
-            header a[href*="wa.me"] svg { display:none; }
-            header > div { gap:8px; }
-            header > div > div { gap:4px!important; }
-            #servicos .group { min-height:0; padding:26px; }
-        }
-        @media(min-width:1024px) { .mobile-nav { display:none!important; } }
-    </style>
-<style>
-header{background:transparent!important;border:0!important;backdrop-filter:none!important;transition:background .3s}header.scrolled{background:#164c70!important} .menu-toggle{color:white}.mobile-nav{position:absolute;right:24px;top:76px;width:min(320px,calc(100vw - 48px));border-radius:12px;background:#f4f9fc;color:#0f2942;box-shadow:0 15px 40px #09243b33}.mobile-nav:not([hidden]){display:block!important}.brand img{width:190px;height:65px}.hero-premium{min-height:100svh;padding:130px 6vw 80px;background:#164c70}.hero-photo{background-size:cover;background-position:center right}.hero-premium:after{background:linear-gradient(90deg,#123e5dcc 0%,#164c7066 40%,transparent 76%),linear-gradient(0deg,#164c7044,transparent 25%)}.hero-content h1{font-size:clamp(48px,5.4vw,84px);line-height:1.12;letter-spacing:-.045em}.hero-primary{background:#0f2942;color:white;border:1px solid #ffffff55}.hero-primary:hover{background:#286187}.hero-content p{color:#f1f8fc}#servicos{background:#eaf3f9;border:0}#estrutura{background:#d3e7f2}#corpo-clinico{background:#f8fbfd}#duvidas{background:#eaf3f9}#localizacao{background:#f8fbfd}.specialty-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}.specialty-card{background:#164c70;color:white;border-radius:24px 8px 24px 8px;overflow:hidden;box-shadow:0 12px 28px #164c7018}.specialty-card summary{position:relative;list-style:none;cursor:pointer;min-height:340px;display:flex;align-items:flex-end;background-image:linear-gradient(0deg,#164c70 8%,#164c70ed 32%,#164c7022 78%),var(--photo),url(fotos/equipamentos.webp);background-size:cover;background-position:center}.specialty-card summary::-webkit-details-marker{display:none}.specialty-copy{padding:22px;width:100%}.specialty-copy h3{font-family:Lora,serif;font-size:24px;line-height:1.2;margin:8px 0}.specialty-copy p,.specialty-card>div{font-size:14px;line-height:1.6;color:#e0edf5}.specialty-copy small{color:#bce3f5}.specialty-copy span{display:block;margin-top:16px;color:#d5f0ff}.specialty-card>div{padding:0 22px 22px}#estrutura figure{border-radius:22px 8px 22px 8px}#estrutura figure:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 24px #164c7040;background:linear-gradient(0deg,#164c7077,transparent 30%)}#estrutura figcaption{z-index:1;background:#164c70e6;color:white}.training h3{font-family:Lora,serif;font-size:22px;margin-bottom:10px}.training p{color:#286187;font-size:14px}.training dl{display:grid;grid-template-columns:95px 1fr;gap:12px;margin-top:18px;font-size:14px}.training dt{font-weight:700;color:#286187}.training dd{border-bottom:1px solid #d3e7f2;padding-bottom:10px} @media(max-width:1023px){.specialty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:767px){.brand img{width:145px;height:52px}.hero-premium{min-height:100svh;padding:300px 24px 48px;align-items:flex-end}.hero-photo{background-size:cover;background-position:76% center}.hero-premium:after{background:linear-gradient(0deg,#123e5df5 0%,#164c70dd 30%,#164c7040 65%,#164c7022 100%)}.hero-content h1{font-size:clamp(38px,9vw,54px)}.hero-actions{align-items:flex-start}.specialty-grid{gap:12px}.specialty-card summary{min-height:270px}.specialty-copy{padding:15px}.specialty-copy h3{font-size:19px}.specialty-copy p{font-size:12px}.specialty-card>div{padding:0 15px 18px}.training dl{grid-template-columns:80px 1fr}}@media(max-width:350px){.specialty-grid{grid-template-columns:1fr}}
-</style><style>
-header>div{max-width:none!important;width:100%;padding-inline:6vw!important}.brand img{object-position:left center}.desktop-nav{display:flex;align-items:center;gap:clamp(16px,2vw,34px);color:white;font-size:14px;font-weight:500}.desktop-nav a{text-decoration:none;color:white;white-space:nowrap;transition:opacity .2s}.desktop-nav a:hover{opacity:.7}#menu-toggle{display:none}header.scrolled{background:#164c70!important}.hero-content{max-width:680px}.hero-content h1{font-size:clamp(48px,4.5vw,74px);line-height:1.12;letter-spacing:-.045em}.hero-content h1 em{color:#a8e0ef}.hero-content p{max-width:490px}.hero-primary{background:#0f2942;border-color:#ffffff80}#servicos{background:#f5f9fc}#estrutura{background:#edf5f9}#duvidas{background:#f1f7fa}#servicos>div,#estrutura>div{max-width:1320px}.specialty-grid{gap:20px}.specialty-card{background:#164c70;border-radius:18px 7px 18px 7px;box-shadow:0 8px 24px #164c7012}.specialty-card summary{min-height:370px;background-color:#164c70;background-image:linear-gradient(0deg,#164c70 0%,#164c70e8 15%,#164c7050 35%,transparent 57%),var(--photo);background-size:cover;background-position:center}.specialty-copy{padding:24px}.specialty-card>p{padding:0 24px 24px;color:#e0edf5;font-size:14px;line-height:1.7}.specialty-card[open] .specialty-copy b{display:inline-block;transform:rotate(45deg)}#estrutura figure:after{box-shadow:none;background:linear-gradient(0deg,#164c7033,transparent 24%)}#estrutura img{filter:none}@media(min-width:1024px){#mobile-nav{display:none!important}}@media(max-width:1023px){.desktop-nav{display:none}#menu-toggle{display:block}}@media(max-width:767px){header>div{padding-inline:24px!important}.hero-content h1{font-size:clamp(37px,9vw,52px)}.hero-content h1 br{display:none}.hero-content h1 em:before{content:' '}.specialty-grid{gap:12px}.specialty-card summary{min-height:280px}.specialty-copy{padding:15px}.specialty-card>p{padding:0 15px 18px}.specialty-copy h3{font-size:19px}}
-</style>
-<style id="mobile-final-fix">
-@media (max-width: 767px) {
-  .specialty-grid {grid-template-columns: minmax(0, 1fr); gap: 22px;}
-  .specialty-card summary {min-height: 340px; background-image: linear-gradient(0deg, rgba(15,42,61,.94), rgba(15,42,61,.65) 19%, transparent 55%), var(--photo);}
-  .specialty-copy {padding: 24px;}
-  .specialty-copy h3 {font-size: 27px;}
-  .specialty-card > p {padding: 0 24px 24px;}
-  .hero-premium:after {background: linear-gradient(0deg, rgba(9,28,43,.94) 0%, rgba(9,28,43,.75) 24%, rgba(9,28,43,.22) 48%, transparent 72%);}
-  #corpo-clinico .training {margin-top: 36px;}
-  .training h3 {margin-bottom: 16px; line-height: 1.35;}
-  .training dl {grid-template-columns: 80px minmax(0,1fr); column-gap: 16px; row-gap: 22px; margin-top: 26px; line-height: 1.7;}
-  .training dd {padding-bottom: 18px;}
-}
-</style>
+  </script>
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "MB Med Oftalmologia",
+    "medicalSpecialty": "https://schema.org/Ophthalmologic",
+    "telephone": "+55-11-98701-1113",
+    "founder": {
+      "@type": "Person",
+      "name": "Dr. Fabricio Mochiduky",
+      "jobTitle": "Médico Oftalmologista"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Conselheiro Rodrigues Alves, 55",
+      "addressLocality": "Santa Isabel",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --ink: #09243b;
+      --brand-blue: #164c70;
+      --cyan: #69d5ef;
+    }
+
+    body {
+      background: #f5f8fa;
+    }
+
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #0284c7;
+      outline-offset: 4px;
+    }
+
+    /* Animação Foco Ocular */
+    @keyframes opticalFocus {
+      0% {
+        opacity: 0;
+        filter: blur(6px);
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+      }
+    }
+
+    .animate-focus {
+      animation: opticalFocus 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header e Navegação */
+    header {
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+
+    header.scrolled {
+      background: #164c70;
+      box-shadow: 0 4px 20px rgba(9, 36, 59, 0.14);
+    }
+
+    header > div {
+      width: 100%;
+      padding-inline: 6vw;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 190px;
+      height: 65px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2vw, 34px);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .desktop-nav a {
+      text-decoration: none;
+      color: #ffffff;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .desktop-nav a:hover {
+      opacity: 0.72;
+    }
+
+    #menu-toggle {
+      display: none;
+      color: #ffffff;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    #menu-backdrop {
+      display: none;
+    }
+
+    #menu-close {
+      display: block;
+      margin: 0 0 20px auto;
+      font-size: 32px;
+      line-height: 1;
+      color: #164c70;
+      padding: 8px;
+    }
+
+    /* Hero Principal */
+    .hero-premium {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #164c70;
+      color: #ffffff;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 130px 6vw 80px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: url('olho-azul.webp') center right / cover no-repeat;
+    }
+
+    .hero-premium::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(7, 24, 38, 0.84), rgba(7, 24, 38, 0.34) 44%, transparent 76%),
+                  linear-gradient(0deg, rgba(7, 24, 38, 0.22), transparent 25%);
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.21em;
+      color: #a4dceb;
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker span {
+      width: 32px;
+      height: 1px;
+      background: var(--cyan);
+    }
+
+    .hero-content h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(46px, 4.5vw, 74px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.045em;
+      margin: 0 0 24px;
+    }
+
+    .hero-content h1 em {
+      color: #a8e0ef;
+      font-weight: 400;
+    }
+
+    .hero-content p {
+      max-width: 490px;
+      color: #f1f8fc;
+      font-size: 18px;
+      line-height: 1.75;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 17px 24px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #0f2942;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-primary:hover {
+      transform: translateY(-3px);
+      background: #286187;
+    }
+
+    /* Seção Especialidades */
+    #servicos {
+      background: #f5f9fc;
+    }
+
+    .specialty-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .specialty-card {
+      background: #164c70;
+      color: #ffffff;
+      border-radius: 18px 7px 18px 7px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(22, 76, 112, 0.08);
+    }
+
+    .specialty-card summary {
+      position: relative;
+      list-style: none;
+      cursor: pointer;
+      min-height: 370px;
+      display: flex;
+      align-items: flex-end;
+      background-color: #164c70;
+      background-image: linear-gradient(0deg, #164c70 0%, #164c70e8 15%, #164c7050 35%, transparent 57%), var(--photo);
+      background-size: cover;
+      background-position: center;
+    }
+
+    .specialty-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .specialty-copy {
+      padding: 24px;
+      width: 100%;
+    }
+
+    .specialty-copy small {
+      color: #bce3f5;
+      font-weight: 600;
+    }
+
+    .specialty-copy h3 {
+      font-family: 'Lora', serif;
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 8px 0;
+    }
+
+    .specialty-copy span {
+      display: block;
+      margin-top: 14px;
+      color: #d5f0ff;
+      font-size: 14px;
+    }
+
+    .specialty-card > p {
+      padding: 0 24px 24px;
+      color: #e0edf5;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .specialty-card[open] .specialty-copy b {
+      display: inline-block;
+      transform: rotate(45deg);
+    }
+
+    /* Seção Estrutura */
+    #estrutura {
+      background: #edf5f9;
+    }
+
+    #estrutura figure {
+      border-radius: 22px 8px 22px 8px;
+      cursor: zoom-in;
+    }
+
+    #estrutura figure::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(0deg, rgba(22, 76, 112, 0.35), transparent 26%);
+    }
+
+    #estrutura figcaption {
+      z-index: 1;
+      background: rgba(22, 76, 112, 0.92);
+      color: #ffffff;
+    }
+
+    #estrutura .mt-5 figure {
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Ajuste fino (-0.8 graus) na foto da entrada */
+    .foto-entrada-alinhada {
+      transform: rotate(-0.8deg) scale(1.03);
+      transition: transform 0.7s ease;
+    }
+
+    #estrutura figure:hover .foto-entrada-alinhada {
+      transform: rotate(-0.8deg) scale(1.06);
+    }
+
+    /* Seção Corpo Clínico */
+    #corpo-clinico {
+      background: #f8fbfd;
+    }
+
+    #corpo-clinico h2 {
+      font-size: clamp(32px, 4vw, 50px);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .training h3 {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .training > p {
+      color: #286187;
+      font-size: 14px;
+    }
+
+    .training dl {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 12px;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .training dt {
+      font-weight: 700;
+      color: #286187;
+    }
+
+    .training dd {
+      border-bottom: 1px solid #d3e7f2;
+      padding-bottom: 10px;
+    }
+
+    /* FAQ Acordeão */
+    #duvidas {
+      background: #f1f7fa;
+    }
+
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    .faq-icon {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Footer */
+    .footer-brand {
+      width: 210px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    /* Lightbox simples da Estrutura */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(7, 24, 38, 0.9);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    #lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+    }
+
+    #lightbox-caption {
+      color: #f1f8fc;
+      font-size: 14px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      color: #ffffff;
+      font-size: 36px;
+      line-height: 1;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    /* Responsividade Tablet e Mobile */
+    @media (min-width: 1024px) {
+      #mobile-nav {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      #menu-toggle {
+        display: block;
+      }
+
+      .specialty-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 28, 48, 0.62);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.38s ease, visibility 0.38s ease;
+        z-index: 1000;
+      }
+
+      #menu-backdrop.open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #mobile-nav {
+        display: block !important;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(310px, 82vw);
+        height: 100dvh;
+        background: #f4f9fc;
+        color: #0f2942;
+        padding: 24px;
+        overflow-y: auto;
+        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
+        box-shadow: none;
+      }
+
+      #mobile-nav.open {
+        transform: translateX(0);
+        visibility: visible;
+        box-shadow: -12px 0 40px rgba(9, 36, 59, 0.3);
+      }
+
+      #mobile-nav a {
+        display: block;
+        padding: 15px 8px;
+        font-size: 15px;
+        font-weight: 500;
+        border-bottom: 1px solid #d3e7f2;
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 767px) {
+      header > div {
+        height: 72px !important;
+        padding-inline: 24px !important;
+      }
+
+      .brand img {
+        width: 145px;
+        height: 52px;
+      }
+
+      .hero-premium {
+        min-height: 100svh;
+        padding: 300px 24px 48px;
+        align-items: flex-end;
+      }
+
+      .hero-photo {
+        background-position: 76% center;
+      }
+
+      .hero-premium::after {
+        background: linear-gradient(0deg, rgba(9, 28, 43, 0.94) 0%, rgba(9, 28, 43, 0.75) 24%, rgba(9, 28, 43, 0.22) 48%, transparent 72%);
+      }
+
+      .hero-kicker {
+        font-size: 9px;
+        letter-spacing: 0.12em;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(37px, 9vw, 52px);
+      }
+
+      .hero-content h1 br {
+        display: none;
+      }
+
+      .hero-content h1 em::before {
+        content: ' ';
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      .specialty-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+
+      .specialty-card summary {
+        min-height: 360px;
+        background-image: linear-gradient(0deg, rgba(15, 42, 61, 0.94), rgba(15, 42, 61, 0.65) 19%, transparent 55%), var(--photo);
+      }
+
+      /* Puxa a foto 01 para cima no mobile para não cortar a cabeça e mostrar o equipamento */
+      .specialty-card:first-child summary {
+        background-position: center 8%;
+      }
+
+      .specialty-copy {
+        padding: 24px;
+      }
+
+      .specialty-copy h3 {
+        font-size: 27px;
+      }
+
+      .specialty-card > p {
+        padding: 0 24px 24px;
+      }
+
+      #estrutura figure:first-child {
+        min-height: 280px;
+      }
+
+      #corpo-clinico .training {
+        margin-top: 36px;
+      }
+
+      .training h3 {
+        margin-bottom: 16px;
+        line-height: 1.35;
+      }
+
+      .training dl {
+        grid-template-columns: 80px minmax(0, 1fr);
+        column-gap: 16px;
+        row-gap: 18px;
+        margin-top: 24px;
+        line-height: 1.7;
+      }
+
+      .training dd {
+        padding-bottom: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #mobile-nav,
+      #menu-backdrop {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body class="bg-clinical-bg text-clinical-navy antialiased selection:bg-clinical-light selection:text-clinical-navy">
-<!-- Header Fixo -->
-<header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-clinical-border/70 transition-all">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-<!-- Logo -->
-<a aria-label="MB Med Clínica Especializada — início" class="brand" href="#inicio">
-<img alt="MBmed Clínica Especializada" height="66" src="logo-mbmed-branco.png" width="220"/>
-</a><nav aria-label="Navegação principal" class="desktop-nav"><a href="#inicio">Início</a><a href="#servicos">Especialidades</a><a href="#estrutura">Nossa estrutura</a><a href="#corpo-clinico">Corpo clínico</a><a href="#duvidas">Dúvidas</a><a href="#localizacao">Localização</a></nav>
-<!-- Navegação Desktop -->
-<!-- CTA Header -->
-<div class="flex items-center gap-3">
-<button aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle"><svg fill="none" height="23" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="23"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
-</div>
-</div>
-<nav class="mobile-nav" hidden="" id="mobile-nav"><a href="#inicio">Início</a>
-<a href="#servicos">Especialidades</a><a href="#estrutura">A Clínica</a><a href="#corpo-clinico">Corpo Clínico</a><a href="#duvidas">Dúvidas</a><a href="#localizacao">Localização</a>
-</nav>
-</header>
-<section class="hero-premium" id="inicio">
-<div class="hero-photo"></div>
-<div class="hero-content animate-focus">
-<div class="hero-kicker"><span></span> OFTALMOLOGIA EM SANTA ISABEL • SP</div>
-<h1>Uma trajetória dedicada<br/><em>à saúde dos seus olhos.</em></h1>
-<p>Experiência, tecnologia e cuidado especializado para a sua saúde ocular.</p>
-<div class="hero-actions">
-<a class="hero-primary" href="https://wa.me/5511987011113?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20MB%20Med%20Oftalmologia." rel="noopener noreferrer" target="_blank">Agende sua consulta <span>↗</span></a>
-</div>
-</div>
-</section>
-<!-- Seção de Serviços / Como Podemos Ajudar -->
-<section class="py-20 md:py-28 bg-white border-y border-clinical-border/60" id="servicos">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="max-w-2xl mb-14 reveal">
-<span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Especialidades</span>
-<h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy leading-tight">
-                    Como podemos cuidar da sua visão
-                </h2>
-<p class="text-clinical-slate mt-4 text-base leading-relaxed">
-                    Avaliação clínica detalhada para prevenção, diagnóstico precoce e acompanhamento de doenças oculares.
-                </p>
-</div>
-<div class="specialty-grid">
-<details class="specialty-card reveal">
-<summary style="--photo:url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=85')">
-<div class="specialty-copy"><small>01</small><h3>Oftalmologia</h3><span>Saiba mais <b>+</b></span></div>
-</summary>
-<p>Consultas e avaliação da saúde ocular, prevenção e acompanhamento de alterações da visão.</p>
-</details>
-<details class="specialty-card reveal">
-<summary style="--photo:url('https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=900&q=85')">
-<div class="specialty-copy"><small>02</small><h3>Glaucoma</h3><span>Saiba mais <b>+</b></span></div>
-</summary>
-<p>Avaliação do nervo óptico e acompanhamento conforme indicação médica.</p>
-</details>
-<details class="specialty-card reveal">
-<summary style="--photo:url('https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=900&q=85')">
-<div class="specialty-copy"><small>03</small><h3>Catarata</h3><span>Saiba mais <b>+</b></span></div>
-</summary>
-<p>Avaliação da transparência do cristalino e orientação sobre opções de tratamento.</p>
-</details>
-<details class="specialty-card reveal">
-<summary style="--photo:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85')">
-<div class="specialty-copy"><small>04</small><h3>Cirurgia refrativa</h3><span>Saiba mais <b>+</b></span></div>
-</summary>
-<p>Avaliação individualizada das possibilidades de correção de erros de refração.</p>
-</details>
-</div>
-</div>
-</section>
-<!-- Galeria da Estrutura (Suas Fotos Estáticas) -->
-<section class="py-20 md:py-28" id="estrutura">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
-<div class="max-w-xl">
-<span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Nossa Estrutura</span>
-<h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy leading-tight">
-                        Ambiente preparado para o seu conforto e precisão clínica
-                    </h2>
-</div>
-<p class="text-sm text-clinical-slate mt-4 md:mt-0 max-w-xs">
-                    Conheça os ambientes da MB Med, da recepção ao consultório e aos equipamentos de diagnóstico.
-                </p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
-<figure class="md:col-span-7 md:row-span-2 rounded-2xl overflow-hidden bg-slate-100 relative group min-h-[280px] md:min-h-[520px]">
-<img alt="Recepção e sala de espera da MB Med" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" src="fotos/recepcao.webp"/>
-<figcaption class="absolute bottom-4 left-4 bg-white/95 px-4 py-2 rounded-lg text-xs font-medium text-clinical-navy">Recepção e sala de espera</figcaption>
-</figure>
-<figure class="md:col-span-5 rounded-2xl overflow-hidden bg-slate-100 relative group h-[260px]">
-<img alt="Consultório de atendimento oftalmológico" class="w-full h-full object-cover object-[center_55%] transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" src="fotos/consultorio.webp"/>
-<figcaption class="absolute bottom-4 left-4 bg-white/95 px-4 py-2 rounded-lg text-xs font-medium text-clinical-navy">Consultório de atendimento</figcaption>
-</figure>
-<figure class="md:col-span-5 rounded-2xl overflow-hidden bg-slate-100 relative group h-[260px]">
-<img alt="Equipamentos oftalmológicos Huvitz e Topcon" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" src="fotos/equipamentos.webp"/>
-<figcaption class="absolute bottom-4 left-4 bg-white/95 px-4 py-2 rounded-lg text-xs font-medium text-clinical-navy">Equipamentos de diagnóstico</figcaption>
-</figure>
-</div>
-<p class="mt-3 text-xs text-clinical-slate">Fotos da clínica: perfil MB Med Oftalmologia no Google Maps.</p>
-</div>
-</section>
-<!-- Corpo Clínico / Autoridade Médica (Fundo #eaf3f6 igual à faixa superior) -->
-<section class="py-20 md:py-28 bg-clinical-soft border-y border-[#dce7ec]" id="corpo-clinico">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="grid lg:grid-cols-12 gap-12 items-center reveal">
-<div class="lg:col-span-5">
-<div class="rounded-2xl overflow-hidden bg-white/60 border border-[#dce7ec] aspect-[4/4] max-w-md mx-auto shadow-sm">
-<!-- Substituir pela fotografia autorizada do médico -->
-<img alt="Retrato do Dr. Fabrício" class="w-full h-full object-cover object-top" loading="lazy" src="fotos/dr-fabricio.webp"/>
-</div>
-</div>
-<div class="lg:col-span-7">
-<span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Corpo Clínico</span>
-<h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy mb-2">
-                        Dr. Fabricio Mochiduky
-                    </h2>
-<p class="text-sm font-semibold text-clinical-slate tracking-wide mb-6">
-                        CRM-SP 111.865 • RQE 45.906 • Médico Oftalmologista
-                    </p>
-<p class="text-clinical-slate leading-relaxed mb-6">
-                        Na <strong>MB Med Oftalmologia</strong>, cada consulta é conduzida com tempo, escuta atenta e rigor técnico. Nosso compromisso é explicar cada etapa do exame com clareza para que o paciente compreenda exatamente a saúde dos seus olhos e as melhores opções de tratamento.
-                    </p>
-<div class="training"><h3>Formação e trajetória profissional</h3><p>Oftalmologia · Glaucoma · Catarata · Cirurgia refrativa</p><dl><dt>2003</dt><dd>Graduação em Medicina — Universidade de Marília.</dd><dt>2004–2006</dt><dd>Residência médica em Oftalmologia — Universidade de Mogi das Cruzes, Centro de Estudos Oftalmológicos José Carlos Gouveia Pacheco.</dd><dt>2008</dt><dd>Título de especialista em Oftalmologia — AMB/CBO.</dd><dt>2008</dt><dd>Estágio no setor de Glaucoma — Hospital das Clínicas da Faculdade de Medicina da USP.</dd></dl></div>
-</div>
-</div>
-</div>
-</section>
-<!-- Perguntas Frequentes (FAQ) -->
-<section class="py-20 md:py-28" id="duvidas">
-<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-<div class="text-center mb-12">
-<span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Tire suas dúvidas</span>
-<h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy">
-                    Perguntas Frequentes
-                </h2>
-</div>
-<div class="space-y-3" id="faq-list">
-<!-- Pergunta 1 -->
-<div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="true">
-<button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors" type="button">
-<span>Vocês atendem convênios médicos ou apenas particular?</span>
-<span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
-</button>
-<div class="faq-content">
-<div class="faq-inner">
-<p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
-                                Realizamos atendimentos particulares com valores acessíveis e emitimos recibo/nota fiscal para reembolso junto ao seu plano de saúde. Entre em contato pelo WhatsApp para consultar condições e convênios parceiros.
-                            </p>
-</div>
-</div>
-</div>
-<!-- Pergunta 2 -->
-<div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="false">
-<button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors" type="button">
-<span>É necessário dilatar a pupila durante a consulta?</span>
-<span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
-</button>
-<div class="faq-content">
-<div class="faq-inner">
-<p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
-                                Depende da avaliação médica e do exame indicado (como o mapeamento de retina). Caso seja necessário dilatar, a visão para perto pode ficar embaçada por algumas horas — por isso recomendamos vir acompanhado ou evitar dirigir logo após o exame.
-                            </p>
-</div>
-</div>
-</div>
-<!-- Pergunta 3 -->
-<div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="false">
-<button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors" type="button">
-<span>O que devo levar no dia da minha consulta?</span>
-<span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
-</button>
-<div class="faq-content">
-<div class="faq-inner">
-<p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
-                                Traga um documento com foto, seus óculos atuais (mesmo que estejam quebrados ou antigos), receitas anteriores, lista de colírios ou medicamentos em uso e exames oftalmológicos passados, se tiver.
-                            </p>
-</div>
-</div>
-</div>
-<!-- Pergunta 4 -->
-<div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="false">
-<button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors" type="button">
-<span>Com que frequência devo ir ao oftalmologista?</span>
-<span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
-</button>
-<div class="faq-content">
-<div class="faq-inner">
-<p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
-                                Mesmo sem sintomas aparentes, recomenda-se uma consulta preventiva uma vez ao ano. Pacientes com diabetes, hipertensão, histórico familiar de glaucoma ou acima dos 40 anos devem manter acompanhamento regular conforme orientação médica.
-                            </p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Localização e Contato -->
-<section class="py-20 bg-white border-t border-clinical-border/60" id="localizacao">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-<div class="grid lg:grid-cols-12 gap-10 items-stretch">
-<!-- Informações -->
-<div class="lg:col-span-5 flex flex-col justify-between">
-<div>
-<span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Onde Estamos</span>
-<h2 class="font-serif text-3xl font-medium text-clinical-navy mb-6">
-                            Visite a MB Med Oftalmologia
-                        </h2>
-<div class="space-y-5 text-sm">
-<div>
-<p class="font-semibold text-clinical-navy">Endereço</p>
-<p class="text-clinical-slate mt-1">R. Conselheiro Rodrigues Alves, 55 — Centro<br/>Santa Isabel - SP</p>
-</div>
-<div>
-<p class="font-semibold text-clinical-navy">Horário de Atendimento</p>
-<p class="text-clinical-slate mt-1">Segunda a Sexta, das 08h às 18h</p>
-</div>
-<div>
-<p class="font-semibold text-clinical-navy">Agendamento e Contato</p>
-<p class="text-clinical-slate mt-1">WhatsApp: (11) 98701-1113</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Mapa Google Maps Incorporado -->
-<div class="lg:col-span-7 rounded-2xl overflow-hidden border border-clinical-border min-h-[340px] bg-slate-100">
-<iframe allowfullscreen="" class="w-full h-full min-h-[340px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Conselheiro+Rodrigues+Alves,+55+-+Centro,+Santa+Isabel+-+SP&amp;output=embed">
-</iframe>
-</div>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="bg-clinical-navy text-slate-300 py-12">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
-<div>
-<img alt="MBmed Clínica Especializada" class="footer-brand" loading="lazy" src="logo-mbmed-branco.png"/>
-<p class="text-xs text-slate-400 mt-1">R. Conselheiro Rodrigues Alves, 55 — Centro, Santa Isabel - SP</p>
-</div>
-<div class="text-xs text-slate-400 md:text-right">
-<p>Diretor Técnico Médico: Dr. Fabricio Mochiduky — CRM-SP 111.865 | RQE 45.906</p>
-<p class="mt-1">Responsável Técnico conforme normas do Conselho Federal de Medicina (CFM).</p>
-</div>
-</div>
-<div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-<p>© <span id="year"></span> MB Med Oftalmologia. Todos os direitos reservados.</p>
-<p>Desenvolvido por <a class="text-slate-300 hover:text-white transition-colors" href="https://trendlocalseo.com.br/">TrendLocal SEO</a></p>
-</div>
-</div>
-</footer>
-<!-- Botão Flutuante Oficial do WhatsApp (Proporção Limpa) -->
-<a aria-label="Falar pelo WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#1ebe5d] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform duration-200" href="https://wa.me/5511987011113?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20MB%20Med%20Oftalmologia." rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="w-8 h-8 fill-current" viewBox="0 0 24 24">
-<path d="M16.6 14c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.5-.5-1-1.1-1.4-1.7-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.3-.8-1.8-.1-.7-.3-.7-.5-.7h-.5c-.2 0-.5.2-.6.3-.6.6-.9 1.3-.9 2.1.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.6.1.7-.1 1.3-.6 1.7-1.2.2-.4.2-.8.1-1.2l-.4-.2m2.5-9.1C15.2 1 8.9 1 5 4.9c-3.2 3.2-3.8 8.1-1.6 12L2 22l5.3-1.4c1.5.8 3.1 1.2 4.7 1.2 5.5 0 9.9-4.4 9.9-9.9.1-2.6-1-5.1-2.8-7m-2.7 14c-1.3.8-2.8 1.3-4.4 1.3-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-2.4-4-1.2-9 2.7-11.5S16.6 3.7 19 7.5c2.4 3.9 1.3 9-2.6 11.4"/>
-</svg>
-</a>
-<!-- Scripts Nativos (Scroll Reveal + Acordeão FAQ) -->
-<script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileNav = document.getElementById('mobile-nav');
-        function closeMenu() { mobileNav.hidden = true; menuToggle.setAttribute('aria-expanded','false'); }
-        menuToggle.addEventListener('click', () => { mobileNav.hidden = !mobileNav.hidden; menuToggle.setAttribute('aria-expanded', String(!mobileNav.hidden)); });
-        mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click',closeMenu));
-        document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
 
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
+  <!-- Header Fixo -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="h-20 flex items-center justify-between">
+      <a href="#inicio" class="brand" aria-label="MB Med Clínica Especializada — início">
+        <img src="logo-mbmed-branco.png" alt="MBmed Clínica Especializada" width="220" height="66" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Especialidades</a>
+        <a href="#estrutura">Nossa estrutura</a>
+        <a href="#corpo-clinico">Corpo clínico</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#localizacao">Localização</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="menu-toggle" aria-controls="mobile-nav" aria-expanded="false" aria-label="Abrir menu" type="button">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile fora do header para o clique fora funcionar perfeitamente -->
+  <div id="menu-backdrop" aria-hidden="true"></div>
+  <nav id="mobile-nav" inert aria-hidden="true" aria-label="Menu móvel">
+    <button id="menu-close" aria-label="Fechar menu" type="button">&times;</button>
+    <a href="#inicio">Início</a>
+    <a href="#servicos">Especialidades</a>
+    <a href="#estrutura">A Clínica</a>
+    <a href="#corpo-clinico">Corpo Clínico</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#localizacao">Localização</a>
+  </nav>
+
+  <!-- Hero Principal -->
+  <section id="inicio" class="hero-premium">
+    <div class="hero-photo"></div>
+    <div class="hero-content animate-focus">
+      <div class="hero-kicker"><span></span> OFTALMOLOGIA EM SANTA ISABEL • SP</div>
+      <h1>Uma trajetória dedicada<br /><em>à saúde dos seus olhos.</em></h1>
+      <p>Experiência, tecnologia e cuidado especializado para a sua saúde ocular.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5511987011113?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20MB%20Med%20Oftalmologia." target="_blank" rel="noopener noreferrer" class="hero-primary">
+          Agende sua consulta <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Especialidades -->
+  <section id="servicos" class="py-20 md:py-28 border-y border-clinical-border/60">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Especialidades</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy leading-tight">
+          Como podemos cuidar da sua visão
+        </h2>
+        <p class="text-clinical-slate mt-4 text-base leading-relaxed">
+          Avaliação clínica detalhada para prevenção, diagnóstico precoce e acompanhamento de doenças oculares.
+        </p>
+      </div>
+
+      <div class="specialty-grid">
+        <details class="specialty-card reveal">
+          <summary style="--photo:url('fotos/exame-oftalmologico.webp')">
+            <div class="specialty-copy">
+              <small>01</small>
+              <h3>Oftalmologia</h3>
+              <span>Saiba mais <b>+</b></span>
+            </div>
+          </summary>
+          <p>Consultas e avaliação da saúde ocular, prevenção e acompanhamento de alterações da visão.</p>
+        </details>
+
+        <details class="specialty-card reveal">
+          <summary style="--photo:url('https://images.openai.com/static-rsc-4/hUifJ1w-dpZTYH_qLDPonEPgycNF02nNcBJrBkuzzZ7G7H2gT07MQwIBPq1lX74JtRqS8UPAqrf9ZWhGbO0NCmGwpke97SFPHHU-_91hWTpPf5YTztdUv_3p4sucsuV52AY_eGJYuv2U7CqFJ7H6y0aSel9pz1nMLNHU-ymTLaDcSio9FWkrt_LUy0em7_Kj?purpose=fullsize')">
+            <div class="specialty-copy">
+              <small>02</small>
+              <h3>Glaucoma</h3>
+              <span>Saiba mais <b>+</b></span>
+            </div>
+          </summary>
+          <p>Avaliação do nervo óptico e acompanhamento conforme indicação médica.</p>
+        </details>
+
+        <details class="specialty-card reveal">
+          <summary style="--photo:url('https://upload.wikimedia.org/wikipedia/commons/4/42/Eye_disease_simulation%2C_cataract.jpg')">
+            <div class="specialty-copy">
+              <small>03</small>
+              <h3>Catarata</h3>
+              <span>Saiba mais <b>+</b></span>
+            </div>
+          </summary>
+          <p>Avaliação da transparência do cristalino e orientação sobre opções de tratamento.</p>
+        </details>
+
+        <details class="specialty-card reveal">
+          <summary style="--photo:url('https://images.openai.com/static-rsc-4/dRET08a9Tfts0iKg7YE48XlYqLbU4eHjwgNr3lZg1RWT_FE2VW4wxWm0m0PLIXyCj7ZbWSFkJ9TnlAdkZegJYTKGqMHRDshJfrESvRq0U3aTuWa0I3lXPn_lK_H2AJMawJGfCgbK_NgfaPngIKZPqw6znWWOWK-JjUcLrgyJblBsK6seqK_tj2TAGgS5Dv2u?purpose=fullsize')">
+            <div class="specialty-copy">
+              <small>04</small>
+              <h3>Cirurgia refrativa</h3>
+              <span>Saiba mais <b>+</b></span>
+            </div>
+          </summary>
+          <p>Avaliação individualizada das possibilidades de correção de erros de refração.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria da Estrutura -->
+  <section id="estrutura" class="py-20 md:py-28">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+        <div class="max-w-xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Nossa Estrutura</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy leading-tight">
+            Ambiente preparado para o seu conforto e precisão clínica
+          </h2>
+        </div>
+        <p class="text-sm text-clinical-slate mt-4 md:mt-0 max-w-xs">
+          Conheça os ambientes da MB Med, da recepção ao consultório e aos equipamentos de diagnóstico. Clique nas fotos para ampliar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 reveal">
+        <figure class="md:col-span-7 md:row-span-2 overflow-hidden bg-slate-100 relative group min-h-[280px] md:min-h-[520px]">
+          <img src="fotos/recepcao-mb-med-santa-isabel.webp" alt="Equipe na recepção da MB Med em Santa Isabel" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
+          <figcaption class="absolute bottom-4 left-4 px-4 py-2 rounded-lg text-xs font-medium">Recepção e atendimento</figcaption>
+        </figure>
+
+        <figure class="md:col-span-5 overflow-hidden bg-slate-100 relative group h-[260px]">
+          <img src="fotos/consultorio-oftalmologico.webp" alt="Consultório de atendimento oftalmológico" class="w-full h-full object-cover object-[center_55%] transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
+          <figcaption class="absolute bottom-4 left-4 px-4 py-2 rounded-lg text-xs font-medium">Consultório de atendimento</figcaption>
+        </figure>
+
+        <figure class="md:col-span-5 overflow-hidden bg-slate-100 relative group h-[260px]">
+          <img src="fotos/equipamentos-oftalmologicos.webp" alt="Equipamentos oftalmológicos Huvitz e Topcon" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" />
+          <figcaption class="absolute bottom-4 left-4 px-4 py-2 rounded-lg text-xs font-medium">Equipamentos de diagnóstico</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5 reveal">
+        <figure class="overflow-hidden bg-slate-100 relative group">
+          <img src="fotos/estrutura-clinica-oftalmologica.webp" alt="Estrutura interna da clínica" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" decoding="async" />
+          <figcaption class="absolute bottom-4 left-4 px-4 py-2 rounded-lg text-xs font-medium">Estrutura interna da clínica</figcaption>
+        </figure>
+
+        <figure class="overflow-hidden bg-slate-100 relative group">
+          <img src="fotos/entrada-clinica.webp" alt="Entrada e acesso à recepção" class="w-full h-full object-cover foto-entrada-alinhada" loading="lazy" decoding="async" />
+          <figcaption class="absolute bottom-4 left-4 px-4 py-2 rounded-lg text-xs font-medium">Entrada e acesso à recepção</figcaption>
+        </figure>
+
+        <figure class="overflow-hidden bg-slate-100 relative group">
+          <img src="fotos/equipe-recepcao.webp" alt="Equipe de atendimento" class="w-full h-full object-cover object-[center_65%] transition-transform duration-700 group-hover:scale-[1.03]" loading="lazy" decoding="async" />
+          <figcaption class="absolute bottom-4 left-4 px-4 py-2 rounded-lg text-xs font-medium">Equipe de atendimento</figcaption>
+        </figure>
+      </div>
+
+      <p class="mt-3 text-xs text-clinical-slate">Fotografias dos ambientes e da equipe da MB Med.</p>
+    </div>
+  </section>
+
+  <!-- Corpo Clínico -->
+  <section id="corpo-clinico" class="py-20 md:py-28 border-y border-[#dce7ec]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center reveal">
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden bg-white/60 border border-[#dce7ec] aspect-[3/4] max-w-md mx-auto shadow-sm">
+            <img src="fotos/dr-fabricio.webp" alt="Retrato do Dr. Fabricio Mochiduky" class="w-full h-full object-cover object-top" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Corpo Clínico</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy mb-2">
+            Dr. Fabricio Mochiduky
+          </h2>
+          <p class="text-sm font-semibold text-clinical-slate tracking-wide mb-6">
+            CRM-SP 111.865 • RQE 45.906 • Médico Oftalmologista
+          </p>
+          <p class="text-clinical-slate leading-relaxed mb-6">
+            Na <strong>MB Med Oftalmologia</strong>, cada consulta é conduzida com tempo, escuta atenta e rigor técnico. Nosso compromisso é explicar cada etapa do exame com clareza para que o paciente compreenda exatamente a saúde dos seus olhos e as melhores opções de tratamento.
+          </p>
+
+          <div class="training">
+            <h3>Formação e trajetória profissional</h3>
+            <p>Oftalmologia · Glaucoma · Catarata · Cirurgia refrativa</p>
+            <dl>
+              <dt>2003</dt>
+              <dd>Graduação em Medicina — Universidade de Marília.</dd>
+              <dt>2004–2006</dt>
+              <dd>Residência médica em Oftalmologia — Universidade de Mogi das Cruzes, Centro de Estudos Oftalmológicos José Carlos Gouveia Pacheco.</dd>
+              <dt>2008</dt>
+              <dd>Título de especialista em Oftalmologia — AMB/CBO.</dd>
+              <dt>2008</dt>
+              <dd>Estágio no setor de Glaucoma — Hospital das Clínicas da Faculdade de Medicina da USP.</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perguntas Frequentes (FAQ) -->
+  <section id="duvidas" class="py-20 md:py-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Tire suas dúvidas</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-clinical-navy">
+          Perguntas Frequentes
+        </h2>
+      </div>
+
+      <div id="faq-list" class="space-y-3">
+        <div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="true">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors">
+            <span>Vocês atendem convênios médicos ou apenas particular?</span>
+            <span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
+                Realizamos atendimentos particulares com valores acessíveis e emitimos recibo/nota fiscal para reembolso junto ao seu plano de saúde. Entre em contato pelo WhatsApp para consultar condições e convênios parceiros.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors">
+            <span>É necessário dilatar a pupila durante a consulta?</span>
+            <span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
+                Depende da avaliação médica e do exame indicado (como o mapeamento de retina). Caso seja necessário dilatar, a visão para perto pode ficar embaçada por algumas horas — por isso recomendamos vir acompanhado ou evitar dirigir logo após o exame.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors">
+            <span>O que devo levar no dia da minha consulta?</span>
+            <span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
+                Traga um documento com foto, seus óculos atuais (mesmo que estejam quebrados ou antigos), receitas anteriores, lista de colírios ou medicamentos em uso e exames oftalmológicos passados, se tiver.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border border-clinical-border rounded-xl overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-medium text-clinical-navy hover:text-clinical-accent transition-colors">
+            <span>Com que frequência devo ir ao oftalmologista?</span>
+            <span class="faq-icon text-clinical-accent text-xl leading-none font-normal">+</span>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="px-6 pb-5 text-sm text-clinical-slate leading-relaxed">
+                Mesmo sem sintomas aparentes, recomenda-se uma consulta preventiva uma vez ao ano. Pacientes com diabetes, hipertensão, histórico familiar de glaucoma ou acima dos 40 anos devem manter acompanhamento regular conforme orientação médica.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização e Contato -->
+  <section id="localizacao" class="py-20 bg-white border-t border-clinical-border/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-clinical-accent block mb-3">Onde Estamos</span>
+            <h2 class="font-serif text-3xl font-medium text-clinical-navy mb-6">
+              Visite a MB Med Oftalmologia
+            </h2>
+            <div class="space-y-5 text-sm">
+              <div>
+                <p class="font-semibold text-clinical-navy">Endereço</p>
+                <p class="text-clinical-slate mt-1">R. Conselheiro Rodrigues Alves, 55 — Centro<br />Santa Isabel - SP</p>
+              </div>
+              <div>
+                <p class="font-semibold text-clinical-navy">Horário de Atendimento</p>
+                <p class="text-clinical-slate mt-1">Segunda a Sexta, das 08h às 18h</p>
+              </div>
+              <div>
+                <p class="font-semibold text-clinical-navy">Agendamento e Contato</p>
+                <p class="text-clinical-slate mt-1">WhatsApp: (11) 98701-1113</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-clinical-border min-h-[340px] bg-slate-100">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3663.898995453796!2d-46.2277874!3d-23.3194232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce81055c01a2b1%3A0x1214d20c9588a804!2sMB%20Med%20Oftalmologia!5e0!3m2!1spt-BR!2sbr!4v1795960012864!5m2!1spt-BR!2sbr"
+            class="w-full h-full min-h-[340px]"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Mapa de localização MB Med Oftalmologia">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-clinical-navy text-slate-300 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <img src="logo-mbmed-branco.png" alt="MBmed Clínica Especializada" class="footer-brand" loading="lazy" />
+          <p class="text-xs text-slate-400 mt-1">R. Conselheiro Rodrigues Alves, 55 — Centro, Santa Isabel - SP</p>
+        </div>
+        <div class="text-xs text-slate-400 md:text-right">
+          <p>Diretor Técnico Médico: Dr. Fabricio Mochiduky — CRM-SP 111.865 | RQE 45.906</p>
+          <p class="mt-1">Responsável Técnico conforme normas do Conselho Federal de Medicina (CFM).</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© <span id="year"></span> MB Med Oftalmologia. Todos os direitos reservados.</p>
+        <p>Desenvolvido por <a href="https://trendlocalseo.com.br/" class="text-slate-300 hover:text-white transition-colors">TrendLocal SEO</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para Galeria da Estrutura -->
+  <div id="lightbox" aria-hidden="true" role="dialog" aria-label="Visualização ampliada da foto">
+    <button id="lightbox-close" type="button" aria-label="Fechar foto ampliada">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <!-- Botão Flutuante Oficial do WhatsApp -->
+  <a href="https://wa.me/5511987011113?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20MB%20Med%20Oftalmologia."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar pelo WhatsApp"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#1ebe5d] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform duration-200">
+    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M16.6 14c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.5-.5-1-1.1-1.4-1.7-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.1.1-.3 0-.4-.1-.1-.6-1.3-.8-1.8-.1-.7-.3-.7-.5-.7h-.5c-.2 0-.5.2-.6.3-.6.6-.9 1.3-.9 2.1.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.6.1.7-.1 1.3-.6 1.7-1.2.2-.4.2-.8.1-1.2l-.4-.2m2.5-9.1C15.2 1 8.9 1 5 4.9c-3.2 3.2-3.8 8.1-1.6 12L2 22l5.3-1.4c1.5.8 3.1 1.2 4.7 1.2 5.5 0 9.9-4.4 9.9-9.9.1-2.6-1-5.1-2.8-7m-2.7 14c-1.3.8-2.8 1.3-4.4 1.3-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-2.4-4-1.2-9 2.7-11.5S16.6 3.7 19 7.5c2.4 3.9 1.3 9-2.6 11.4" />
+    </svg>
+  </a>
+
+  <!-- Scripts -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header com fundo sólido ao rolar
+    const hdr = document.querySelector('header');
+    function syncHeader() {
+      hdr.classList.toggle('scrolled', window.scrollY > 30);
+    }
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    syncHeader();
+
+    // Menu Mobile deslizante + fechamento garantido ao clicar fora
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    const backdrop = document.getElementById('menu-backdrop');
+    const closeButton = document.getElementById('menu-close');
+
+    function setMenu(open, restore = false) {
+      mobileNav.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      mobileNav.inert = !open;
+      mobileNav.setAttribute('aria-hidden', String(!open));
+      menuToggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        closeButton.focus();
+      } else if (restore) {
+        menuToggle.focus();
+      }
+    }
+
+    function closeMenu() {
+      setMenu(false, true);
+    }
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenu(!mobileNav.classList.contains('open'), true);
+    });
+
+    closeButton.addEventListener('click', closeMenu);
+    backdrop.addEventListener('click', closeMenu);
+
+    // Garantia dupla: fecha ao clicar/tocar em qualquer lugar fora da gaveta do menu
+    document.addEventListener('click', (e) => {
+      if (
+        mobileNav.classList.contains('open') &&
+        !mobileNav.contains(e.target) &&
+        !menuToggle.contains(e.target)
+      ) {
+        closeMenu();
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!mobileNav.classList.contains('open')) return;
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) setMenu(false);
+    });
+
+    // Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // FAQ Acordeão
+    document.querySelectorAll('.faq-trigger').forEach((button) => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.faq-item').forEach((otherItem) => {
+          otherItem.setAttribute('data-open', 'false');
         });
+        item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      });
+    });
 
-        revealElements.forEach((el) => revealObserver.observe(el));
+    // Lightbox da Galeria da Estrutura
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
 
-        document.querySelectorAll('.faq-trigger').forEach((button) => {
-            button.addEventListener('click', () => {
-                const item = button.closest('.faq-item');
-                const isOpen = item.getAttribute('data-open') === 'true';
-                
-                document.querySelectorAll('.faq-item').forEach((otherItem) => {
-                    otherItem.setAttribute('data-open', 'false');
-                });
+    document.querySelectorAll('#estrutura figure').forEach((fig) => {
+      fig.addEventListener('click', () => {
+        const img = fig.querySelector('img');
+        const caption = fig.querySelector('figcaption');
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = caption ? caption.textContent : img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
 
-                item.setAttribute('data-open', isOpen ? 'false' : 'true');
-            });
-        });
-    </script>
-<script>const hdr=document.querySelector('header');function syncHeader(){hdr.classList.toggle('scrolled',scrollY>30)};addEventListener('scroll',syncHeader,{passive:true});syncHeader();</script></body>
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
 </html>
