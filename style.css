@@ -282,6 +282,21 @@
       line-height: 1.7;
     }
 
+    .specialty-details {
+      padding: 4px 24px 26px;
+      color: #e0edf5;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .specialty-details p + p {
+      margin-top: 12px;
+    }
+
+    .specialty-details strong {
+      color: #ffffff;
+    }
+
     .specialty-card[open] .specialty-copy b {
       display: inline-block;
       transform: rotate(45deg);
@@ -590,8 +605,9 @@
         font-size: 27px;
       }
 
-      .specialty-card > p {
-        padding: 0 24px 24px;
+      .specialty-card > p,
+      .specialty-details {
+        padding: 4px 24px 24px;
       }
 
       #estrutura figure:first-child {
