@@ -469,6 +469,65 @@
       }
     }
 
+    /* Links de Redes Sociais (Localização e Footer) */
+    .social-inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .social-inline-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #475569;
+      font-weight: 500;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-inline-links a svg {
+      color: #164c70;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+
+    .social-inline-links a:hover {
+      color: #164c70;
+      transform: translateY(-1px);
+    }
+
+    .social-inline-links a:hover svg {
+      color: #0284c7;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .footer-social a:hover {
+      background: #164c70;
+      border-color: #69d5ef;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
     @media (max-width: 1023px) {
       .desktop-nav {
         display: none;
